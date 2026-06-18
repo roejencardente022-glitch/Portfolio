@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roejen B. Cardente — SOC Analyst Portfolio</title>
+<meta name="description" content="SOC Analyst training portfolio by Roejen B. Cardente — 6 documented security activities covering SIEM, ATT&CK mapping, Wireshark forensics, and incident response.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#120a0e;
+    --bg-panel:#1a0d13;
+    --bg-panel-raised:#22111a;
+    --border:#3a1825;
+    --text:#f0e6ea;
+    --text-muted:#b08090;
+    --text-dim:#6b3d50;
+    --pink:#ff4d8f;
+    --pink-dim:rgba(255,77,143,0.13);
+    --rose:#ff8fb8;
+    --rose-dim:rgba(255,143,184,0.13);
+    --red:#e5353a;
+    --red-dim:rgba(229,53,58,0.13);
+    --font-display:'Space Grotesk',sans-serif;
+    --font-body:'Inter',sans-serif;
+    --font-mono:'JetBrains Mono',monospace;
+    --container:940px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{animation:none!important;transition:none!important;}}
+  a{color:inherit;text-decoration:none;}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offset:3px;}
+  ul{margin:0;padding:0;}
+
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 24px;}
+
+  /* STATUS BAR */
+  .statusbar{background:var(--bg-panel);border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-dim);}
+  .statusbar .wrap{display:flex;justify-content:space-between;align-items:center;padding:8px 24px;gap:16px;flex-wrap:wrap;}
+  .statusbar .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pink);margin-right:8px;position:relative;top:-1px;animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(18,10,14,0.90);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;}
+  .logo{font-family:var(--font-display);font-weight:700;font-size:1.05rem;letter-spacing:0.01em;}
+  .logo span{color:var(--pink);}
+  .navlinks{display:flex;gap:26px;list-style:none;font-size:0.88rem;color:var(--text-muted);}
+  .navlinks a:hover{color:var(--pink);}
+  @media(max-width:640px){.navlinks{gap:14px;font-size:0.8rem;}}
+
+  /* SHARED */
+  section{padding:88px 0;border-bottom:1px solid var(--border);}
+  .eyebrow{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.12em;font-size:0.78rem;color:var(--pink);margin-bottom:14px;display:block;}
+  h2{font-family:var(--font-display);font-size:clamp(1.6rem,3.4vw,2.3rem);margin:0 0 36px;font-weight:700;}
+
+  /* HERO */
+  .hero{padding-top:96px;padding-bottom:72px;border-bottom:1px solid var(--border);}
+  .hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,5vw,3.4rem);line-height:1.16;margin:0 0 24px;max-width:780px;}
+  .hero h1 em{font-style:normal;color:var(--pink);}
+  .hero p.sub{color:var(--text-muted);max-width:560px;font-size:1.05rem;margin:0 0 48px;}
+  .ticket-queue{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  @media(max-width:680px){.ticket-queue{grid-template-columns:1fr;}}
+  .ticket-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;padding:14px 18px;transition:transform 0.15s ease,background 0.15s ease;}
+  .ticket-row:hover{background:var(--bg-panel-raised);transform:translateY(-2px);}
+  .ticket-left{display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .ticket-id{font-family:var(--font-mono);font-size:0.7rem;color:var(--text-dim);letter-spacing:0.05em;}
+  .ticket-title{font-size:0.93rem;font-weight:500;}
+
+  /* PILLS */
+  .pill{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;font-size:0.66rem;padding:4px 10px;border-radius:4px;border:1px solid currentColor;white-space:nowrap;flex-shrink:0;}
+  .pill-pink{color:var(--pink);background:var(--pink-dim);}
+  .pill-rose{color:var(--rose);background:var(--rose-dim);}
+  .pill-red{color:var(--red);background:var(--red-dim);}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:start;}
+  @media(max-width:760px){.about-grid{grid-template-columns:1fr;gap:32px;}}
+  .about-text p{color:var(--text-muted);font-size:1rem;margin:0 0 16px;}
+  .about-text p strong{color:var(--text);font-weight:600;}
+  .chip-cloud{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);background:var(--bg-panel);border:1px solid var(--border);border-radius:20px;padding:5px 12px;}
+  .about-side{font-family:var(--font-mono);font-size:0.8rem;}
+  .about-side h4{text-transform:uppercase;letter-spacing:0.08em;color:var(--text-dim);font-size:0.72rem;margin:0 0 12px;font-weight:600;}
+
+  /* CASE CARDS */
+  .case-card{position:relative;background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:36px;margin-bottom:28px;opacity:0;transform:translateY(14px);transition:opacity 0.5s ease,transform 0.5s ease;}
+  .case-card.is-visible{opacity:1;transform:translateY(0);}
+  .case-card:last-child{margin-bottom:0;}
+  .case-stamp{position:absolute;top:30px;right:32px;transform:rotate(-7deg);border:2px solid var(--pink);color:var(--pink);padding:4px 12px;border-radius:5px;font-family:var(--font-mono);font-weight:700;text-transform:uppercase;letter-spacing:0.14em;font-size:0.66rem;opacity:0.9;}
+  @media(max-width:560px){.case-stamp{display:none;}}
+  .case-id{font-family:var(--font-mono);color:var(--text-dim);font-size:0.78rem;letter-spacing:0.05em;margin-bottom:8px;display:block;}
+  .case-card h3{font-family:var(--font-display);font-size:1.35rem;margin:0 0 14px;max-width:80%;}
+  .case-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
+  .tool-chip{font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);background:var(--bg-panel-raised);border:1px solid var(--border);border-radius:20px;padding:4px 11px;}
+  .case-label{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.1em;font-size:0.68rem;color:var(--text-dim);margin:20px 0 8px;display:block;}
+  .case-card p{color:var(--text-muted);margin:0;font-size:0.95rem;}
+  .case-card ul{margin:0;padding-left:20px;color:var(--text-muted);font-size:0.95rem;}
+  .case-card ul li{margin-bottom:8px;}
+  .case-card ul li::marker{color:var(--pink);}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .skill-tag{font-family:var(--font-mono);font-size:0.72rem;color:var(--pink);background:var(--pink-dim);border:1px solid rgba(255,77,143,0.3);border-radius:20px;padding:4px 11px;}
+  .evidence{margin-top:22px;padding-top:18px;border-top:1px dashed var(--border);font-family:var(--font-mono);font-size:0.8rem;color:var(--text-dim);font-style:italic;}
+  .evidence a{color:var(--rose);font-style:normal;text-decoration:underline;text-decoration-color:rgba(255,143,184,0.4);}
+  .evidence a:hover{color:var(--pink);}
+
+  /* TIMELINE */
+  .timeline{list-style:none;border-left:1px solid var(--border);padding-left:0;margin:0;}
+  .timeline-item{position:relative;padding:0 0 36px 32px;opacity:0;transform:translateY(10px);transition:opacity 0.5s ease,transform 0.5s ease;}
+  .timeline-item.is-visible{opacity:1;transform:translateY(0);}
+  .timeline-item:last-child{padding-bottom:0;}
+  .timeline-item::before{content:'';position:absolute;left:-5px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--pink);}
+  .timeline-day{font-family:var(--font-mono);color:var(--pink);font-size:0.78rem;letter-spacing:0.06em;margin-bottom:4px;display:block;}
+  .timeline-item h4{font-family:var(--font-display);font-size:1.05rem;margin:0 0 6px;}
+  .timeline-item p{color:var(--text-muted);margin:0;font-size:0.92rem;max-width:560px;}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
+  @media(max-width:680px){.skills-grid{grid-template-columns:1fr;}}
+  .skill-cat{background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:24px;}
+  .skill-cat h4{font-family:var(--font-display);font-size:1rem;margin:0 0 14px;}
+
+  /* CONTACT */
+  .contact-ticket{background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:40px;position:relative;max-width:640px;}
+  .contact-stamp{position:absolute;top:32px;right:34px;transform:rotate(-7deg);border:2px solid var(--pink);color:var(--pink);padding:4px 12px;border-radius:5px;font-family:var(--font-mono);font-weight:700;text-transform:uppercase;letter-spacing:0.14em;font-size:0.66rem;}
+  @media(max-width:560px){.contact-stamp{display:none;}}
+  .field-row{display:flex;gap:18px;padding:11px 0;border-bottom:1px solid var(--border);font-size:0.92rem;}
+  .field-row:last-of-type{border-bottom:none;}
+  .field-key{font-family:var(--font-mono);color:var(--text-dim);text-transform:uppercase;font-size:0.7rem;letter-spacing:0.08em;width:110px;flex-shrink:0;padding-top:3px;}
+  .field-val a:hover{color:var(--pink);}
+  footer{padding:32px 0;text-align:center;font-family:var(--font-mono);font-size:0.75rem;color:var(--text-dim);}
+</style>
+</head>
+<body>
+
+<div class="statusbar">
+  <div class="wrap">
+    <span><span class="dot"></span>TRAINING LOG // ACTIVE</span>
+    <span>SOC-TRAINING-LAB // 6 ACTIVITIES // ROEJEN B. CARDENTE</span>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">SOC<span>::</span>LAB</div>
+    <ul class="navlinks">
+      <li><a href="#cases">Cases</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://github.com/roejencardente022-glitch" target="_blank" rel="noopener">GitHub ↗</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow">SOC Analyst Portfolio / Training Lab</span>
+    <h1>Six activities.<br>One deep dive into<br><em>threat monitoring.</em></h1>
+    <p class="sub">A structured training lab covering SIEM detection, log analysis, network forensics, ATT&CK mapping, and incident response — built to develop real SOC analyst habits.</p>
+    <div class="ticket-queue">
+      <a class="ticket-row" href="#case-001">
+        <div class="ticket-left">
+          <span class="ticket-id">CASE-001 · SPLUNK SIEM</span>
+          <span class="ticket-title">Getting Started with Splunk</span>
+        </div>
+        <span class="pill pill-pink">Documented</span>
+      </a>
+      <a class="ticket-row" href="#case-002">
+        <div class="ticket-left">
+          <span class="ticket-id">CASE-002 · INCIDENT RESPONSE</span>
+          <span class="ticket-title">First Incident Ticket</span>
+        </div>
+        <span class="pill pill-pink">Documented</span>
+      </a>
+      <a class="ticket-row" href="#case-003">
+        <div class="ticket-left">
+          <span class="ticket-id">CASE-003 · ATT&CK MAPPING</span>
+          <span class="ticket-title">ATT&CK Mapping Exercise</span>
+        </div>
+        <span class="pill pill-pink">Documented</span>
+      </a>
+      <a class="ticket-row" href="#case-004">
+        <div class="ticket-left">
+          <span class="ticket-id">CASE-004 · ESCALATION</span>
+          <span class="ticket-title">Full Escalation Simulation</span>
+        </div>
+        <span class="pill pill-pink">Documented</span>
+      </a>
+      <a class="ticket-row" href="#case-005">
+        <div class="ticket-left">
+          <span class="ticket-id">CASE-005 · SOC TRIAGE</span>
+          <span class="ticket-title">BOTSv2 SOC Triage</span>
+        </div>
+        <span class="pill pill-pink">Documented</span>
+      </a>
+      <a class="ticket-row" href="#case-006">
+        <div class="ticket-left">
+          <span class="ticket-id">CASE-006 · WIRESHARK</span>
+          <span class="ticket-title">Operation Midnight Crawl</span>
+        </div>
+        <span class="pill pill-pink">Documented</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <span class="eyebrow">Analyst Profile</span>
+    <h2>Why this lab exists</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm <strong>Roejen B. Cardente</strong>, an aspiring SOC Analyst building hands-on detection and response skills through structured training activities. These exercises cover the full lifecycle of a security incident — from raw log analysis and threat detection to structured incident reporting and escalation.</p>
+        <p>Each activity was completed using industry-standard tools and real-world datasets, applying frameworks like MITRE ATT&CK and the Cyber Kill Chain to develop analyst habits that translate directly to the job.</p>
+      </div>
+      <div class="about-side">
+        <h4>Lab Stack</h4>
+        <div class="chip-cloud">
+          <span class="chip">Splunk Enterprise</span>
+          <span class="chip">BOTSv2 Dataset</span>
+          <span class="chip">Wireshark</span>
+          <span class="chip">MITRE ATT&CK</span>
+          <span class="chip">Cyber Kill Chain</span>
+          <span class="chip">AbuseIPDB</span>
+          <span class="chip">VirusTotal</span>
+          <span class="chip">Shodan</span>
+          <span class="chip">SPL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <span class="eyebrow">06 Activities Logged</span>
+    <h2>Case Files</h2>
+
+    <!-- CASE 001 -->
+    <article class="case-card" id="case-001">
+      <span class="case-stamp">Documented</span>
+      <span class="case-id">CASE-001</span>
+      <h3>Getting Started with Splunk Search (BOTSv2)</h3>
+      <div class="case-tags">
+        <span class="pill pill-pink">Detection &amp; Monitoring</span>
+        <span class="tool-chip">Splunk Enterprise</span>
+        <span class="tool-chip">BOTSv2 Dataset</span>
+        <span class="tool-chip">SPL</span>
+      </div>
+      <span class="case-label">Objective</span>
+      <p>Learn the Splunk Search interface and write basic SPL queries against the BOTSv2 dataset — a realistic simulation of a cyberattack scenario covering cloud, email, and endpoint data from August–October 2017.</p>
+      <span class="case-label">What I Did</span>
+      <ul>
+        <li>Navigated the Splunk UI and identified key components: Search Bar, Time Picker, Search Button, Fields Sidebar, and Events/Results Panel.</li>
+        <li>Configured the time picker to cover the BOTSv2 dataset period (All Time / Aug–Oct 2017) and ran sanity-check queries to confirm data loaded correctly.</li>
+        <li>Wrote SPL queries using <strong>index=botsv2</strong> with sourcetype filters, stats commands, and sort operators to surface top source IPs and event counts — top results: 172.31.10.10 (9,061 events), 45.77.65.211 (8,966 events), 10.0.2.107 (6,292 events).</li>
+        <li>Applied the SPL pipeline concept — data source → filter → transform → output — to build increasingly targeted searches, including a custom challenge query returning 83,591 events for the top destination IP.</li>
+      </ul>
+      <span class="case-label">Skills Demonstrated</span>
+      <div class="skill-tags">
+        <span class="skill-tag">SPL Query Writing</span>
+        <span class="skill-tag">Splunk UI Navigation</span>
+        <span class="skill-tag">Log Exploration</span>
+        <span class="skill-tag">Dataset Orientation</span>
+      </div>
+      <div class="evidence">📁 /01-splunk-getting-started — SPL activity worksheet</div>
+    </article>
+
+    <!-- CASE 002 -->
+    <article class="case-card" id="case-002">
+      <span class="case-stamp">Documented</span>
+      <span class="case-id">CASE-002</span>
+      <h3>Create Your First Incident Ticket (Exercise 2)</h3>
+      <div class="case-tags">
+        <span class="pill pill-rose">Incident Response</span>
+        <span class="tool-chip">Splunk SIEM</span>
+        <span class="tool-chip">Office365 Logs</span>
+        <span class="tool-chip">Incident Ticketing</span>
+      </div>
+      <span class="case-label">Objective</span>
+      <p>Practice the SOC workflow for alert-to-ticket creation — receiving a SIEM alert, investigating the event, assigning priority, and documenting a structured incident ticket the way a real Tier 1 analyst would.</p>
+      <span class="case-label">What I Did</span>
+      <ul>
+        <li>Received a simulated Splunk SIEM alert for a suspicious Office365 login on employee Juan de la Cruz (EMP-1042) and created Ticket <strong>INC-2024-1118-001</strong>.</li>
+        <li>Identified the attack vector: user entered credentials on a phishing page, leading to one successful unauthorized login at 08:49 AM from a flagged IP (34/90 vendors on VirusTotal — IP 45.142.212.100, Germany).</li>
+        <li>Determined priority as CRITICAL based on confirmed account compromise, malicious IP, and sensitive data exposure risk at a 500-employee BPO company in Makati City.</li>
+        <li>Documented immediate actions: begin official incident response process, lock account, investigate the 08:49 login session, and notify affected user.</li>
+      </ul>
+      <span class="case-label">Skills Demonstrated</span>
+      <div class="skill-tags">
+        <span class="skill-tag">Alert Triage</span>
+        <span class="skill-tag">Incident Ticketing</span>
+        <span class="skill-tag">Priority Classification</span>
+        <span class="skill-tag">Incident Reporting</span>
+      </div>
+      <div class="evidence">📁 /02-incident-ticket — completed ticket worksheet</div>
+    </article>
+
+    <!-- CASE 003 -->
+    <article class="case-card" id="case-003">
+      <span class="case-stamp">Documented</span>
+      <span class="case-id">CASE-003</span>
+      <h3>ATT&CK Mapping Exercise</h3>
+      <div class="case-tags">
+        <span class="pill pill-red">Threat Intelligence</span>
+        <span class="tool-chip">MITRE ATT&CK</span>
+        <span class="tool-chip">EDR</span>
+        <span class="tool-chip">SIEM</span>
+      </div>
+      <span class="case-label">Objective</span>
+      <p>Map a four-event attack chain to MITRE ATT&CK tactics and technique IDs, assess severity at each stage, and write analyst notes — practicing the structured thinking required to classify and communicate attacker behavior.</p>
+      <span class="case-label">What I Did</span>
+      <ul>
+        <li><strong>Event 1 (08:14):</strong> Identified spearphishing attachment (T1566.001 — Initial Access / MEDIUM) — fake BIR tax document opened by user rpadilla.</li>
+        <li><strong>Event 2 (08:16):</strong> Flagged WINWORD.EXE spawning base64-encoded PowerShell (T1059.001 — Execution / CRITICAL) — AV missed it, only EDR detected it.</li>
+        <li><strong>Event 3 (08:18):</strong> Identified dual persistence via scheduled task + registry run key (T1053.005 + T1547.001 — Persistence / CRITICAL) — malware survives reboots.</li>
+        <li><strong>Event 4 (08:21):</strong> Detected C2 beaconing over port 443 HTTPS to 45.142.212.100 with 2.3 MB transferred (T1071.001 — C2 / CRITICAL) — active data exfiltration in progress.</li>
+      </ul>
+      <span class="case-label">Skills Demonstrated</span>
+      <div class="skill-tags">
+        <span class="skill-tag">ATT&CK Mapping</span>
+        <span class="skill-tag">Severity Assessment</span>
+        <span class="skill-tag">Kill Chain Analysis</span>
+        <span class="skill-tag">Analyst Note Writing</span>
+      </div>
+      <div class="evidence">📁 /03-attck-mapping — technique mapping worksheet</div>
+    </article>
+
+    <!-- CASE 004 -->
+    <article class="case-card" id="case-004">
+      <span class="case-stamp">Documented</span>
+      <span class="case-id">CASE-004</span>
+      <h3>Full Escalation Simulation — Operation Manila Fog</h3>
+      <div class="case-tags">
+        <span class="pill pill-red">Escalation &amp; IR</span>
+        <span class="tool-chip">SIEM</span>
+        <span class="tool-chip">EDR</span>
+        <span class="tool-chip">AbuseIPDB</span>
+        <span class="tool-chip">VirusTotal</span>
+        <span class="tool-chip">Shodan</span>
+      </div>
+      <span class="case-label">Objective</span>
+      <p>Simulate a complete Tier 1 analyst response to a live CRITICAL incident — from initial alert classification and OSINT investigation of a suspicious IP, to writing a full escalation-ready incident ticket for Tier 2/IR team handoff.</p>
+      <span class="case-label">What I Did</span>
+      <ul>
+        <li>Classified three correlated alerts as a CRITICAL P1 incident: after-hours privileged login (T1078), domain account creation with DA privileges (T1136.002), and 2.1 GB HTTPS exfiltration (T1048.002) targeting Domain Controller CORP-DC-01.</li>
+        <li>Investigated IP 103.75.190.44 across Shodan, AbuseIPDB, and VirusTotal — assessed as attacker-controlled VPS despite low automated scores, based on freshly provisioned Malaysian hosting and recent abuse report.</li>
+        <li>Created full incident ticket INC-2024-0017 with IOCs, ATT&CK mappings, affected assets, and analyst assessment confirming TRUE POSITIVE active intrusion.</li>
+        <li>Documented containment actions and drafted an SBAR verbal escalation script for the 90-second Tier 2 handoff call, including recommendations to isolate CORP-DC-01, disable svc_update01, and preserve logs for forensics.</li>
+      </ul>
+      <span class="case-label">Skills Demonstrated</span>
+      <div class="skill-tags">
+        <span class="skill-tag">OSINT Investigation</span>
+        <span class="skill-tag">IP Threat Assessment</span>
+        <span class="skill-tag">Escalation Procedures</span>
+        <span class="skill-tag">Incident Report Writing</span>
+        <span class="skill-tag">ATT&CK Mapping</span>
+      </div>
+      <div class="evidence">📁 /04-full-escalation — escalation simulation &amp; ticket</div>
+    </article>
+
+    <!-- CASE 005 -->
+    <article class="case-card" id="case-005">
+      <span class="case-stamp">Documented</span>
+      <span class="case-id">CASE-005</span>
+      <h3>BOTSv2 SOC Triage Activity</h3>
+      <div class="case-tags">
+        <span class="pill pill-pink">Log Analysis</span>
+        <span class="tool-chip">Splunk</span>
+        <span class="tool-chip">BOTSv2 Dataset</span>
+        <span class="tool-chip">Cyber Kill Chain</span>
+        <span class="tool-chip">MITRE ATT&CK</span>
+      </div>
+      <span class="case-label">Objective</span>
+      <p>Perform semi-advanced log analysis and incident triage against the BOTSv2 dataset using Splunk SPL — identifying attacker activity, mapping it to the Cyber Kill Chain, and writing structured triage reports across 10 incident tickets.</p>
+      <span class="case-label">What I Did</span>
+      <ul>
+        <li>Confirmed Splunk with the BOTSv2 dataset (August 2017) and validated data availability across sourcetypes: xmlwineventlog, stream:http, stream:dns, suricata, stream:smtp.</li>
+        <li>Ran targeted SPL queries per ticket to isolate attacker activity across web traffic, DNS, Windows events, and network streams — covering port scans, phishing delivery, SQLi, PowerShell execution, C2 beaconing, data exfiltration, and drive-by downloads.</li>
+        <li>Mapped discovered behaviors to the 7 phases of the Cyber Kill Chain (Reconnaissance through Actions on Objectives) and to MITRE ATT&CK technique IDs across 10 tickets (TKT-001 through TKT-010).</li>
+        <li>Identified IOCs (malicious IPs, domains, filenames, event IDs) and wrote structured triage reports with findings, severity ratings, and recommended actions for each ticket.</li>
+      </ul>
+      <span class="case-label">Skills Demonstrated</span>
+      <div class="skill-tags">
+        <span class="skill-tag">SPL Query Writing</span>
+        <span class="skill-tag">Kill Chain Mapping</span>
+        <span class="skill-tag">IOC Identification</span>
+        <span class="skill-tag">Triage Reporting</span>
+        <span class="skill-tag">Log Correlation</span>
+      </div>
+      <div class="evidence">📁 /05-botsv2-triage — triage activity sheet</div>
+    </article>
+
+    <!-- CASE 006 -->
+    <article class="case-card" id="case-006">
+      <span class="case-stamp">Documented</span>
+      <span class="case-id">CASE-006</span>
+      <h3>Operation Midnight Crawl — Wireshark Network Forensics</h3>
+      <div class="case-tags">
+        <span class="pill pill-rose">Network Forensics</span>
+        <span class="tool-chip">Wireshark</span>
+        <span class="tool-chip">PCAP Analysis</span>
+        <span class="tool-chip">C2 Detection</span>
+      </div>
+      <span class="case-label">Objective</span>
+      <p>Investigate a suspicious outbound connection alert (SOC-2024-0089) by analyzing a PCAP file in Wireshark — identifying C2 beaconing, suspicious DNS activity, and attack behaviors on victim host DESKTOP-HR01 (192.168.10.45).</p>
+      <span class="case-label">What I Did</span>
+      <ul>
+        <li>Opened the PCAP (175 packets) and oriented using Statistics → Protocol Hierarchy and Conversations. Identified TCP as 84.6% of traffic with TLS appearing anomalously on <strong>port 4444</strong> — a classic C2 red flag.</li>
+        <li>Isolated victim host 192.168.10.45 and identified two suspicious external IPs: <strong>185.220.101.47</strong> (top conversation, ports 443 and 4444) and 45.77.103.22 (port scanner).</li>
+        <li>Confirmed C2 beaconing: victim contacted 185.220.101.47 at regular ~60-second intervals, 5 times — the #1 indicator of active malware infection. Exfiltration confirmed: ~61,600 bytes sent outbound vs. only ~200 bytes received.</li>
+        <li>Investigated DNS activity and found suspicious domains: <strong>a7x2kfqp.xyz</strong> and update-svc32.tk (NXDOMAIN), among 8 unique domains queried. Submitted full IOC report and recommended host isolation, IP blocking, and Tier 2 escalation.</li>
+      </ul>
+      <span class="case-label">Skills Demonstrated</span>
+      <div class="skill-tags">
+        <span class="skill-tag">Packet Analysis</span>
+        <span class="skill-tag">Wireshark Filters</span>
+        <span class="skill-tag">C2 Beaconing Detection</span>
+        <span class="skill-tag">DNS Investigation</span>
+        <span class="skill-tag">Traffic Baselining</span>
+      </div>
+      <div class="evidence">📁 /06-wireshark-forensics — PCAP analysis worksheet</div>
+    </article>
+
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="wrap">
+    <span class="eyebrow">Program Structure</span>
+    <h2>Activity Timeline</h2>
+    <ul class="timeline">
+      <li class="timeline-item">
+        <span class="timeline-day">ACTIVITY 1</span>
+        <h4>Splunk SIEM — Getting Started</h4>
+        <p>Splunk UI navigation, SPL query writing, BOTSv2 dataset orientation, sourcetype discovery, and stats commands.</p>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-day">ACTIVITY 2</span>
+        <h4>Incident Ticketing — First Ticket</h4>
+        <p>Simulated Tier 1 alert triage: classify, prioritize, document, and assign immediate actions for a live phishing-to-account-compromise scenario.</p>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-day">ACTIVITY 3</span>
+        <h4>MITRE ATT&CK Mapping</h4>
+        <p>Mapped a 4-event attack chain (phishing → execution → persistence → C2) to ATT&CK technique IDs and rated severity at each stage.</p>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-day">ACTIVITY 4</span>
+        <h4>Full Escalation Simulation</h4>
+        <p>End-to-end Tier 1 response: alert classification, OSINT IP investigation (Shodan, AbuseIPDB, VirusTotal), full ticket creation, and Tier 2 escalation with SBAR script.</p>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-day">ACTIVITY 5</span>
+        <h4>BOTSv2 SOC Triage</h4>
+        <p>Semi-advanced log analysis across 10 triage tickets using the BOTSv2 dataset. Kill Chain mapping, IOC extraction, and structured triage reports.</p>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-day">ACTIVITY 6</span>
+        <h4>Operation Midnight Crawl — Wireshark</h4>
+        <p>PCAP forensics: port scan detection, C2 beaconing identification, data exfiltration confirmation, DNS anomaly investigation, and full IOC report submission.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <span class="eyebrow">By Category</span>
+    <h2>Skill Set</h2>
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <h4>Detection &amp; Monitoring</h4>
+        <div class="chip-cloud">
+          <span class="chip">Splunk</span>
+          <span class="chip">SPL</span>
+          <span class="chip">Dashboard Design</span>
+          <span class="chip">Log Correlation</span>
+          <span class="chip">BOTSv2 Dataset</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>Network Forensics</h4>
+        <div class="chip-cloud">
+          <span class="chip">Wireshark</span>
+          <span class="chip">Protocol Analysis</span>
+          <span class="chip">PCAP Review</span>
+          <span class="chip">C2 Detection</span>
+          <span class="chip">DNS Investigation</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>Threat Intelligence</h4>
+        <div class="chip-cloud">
+          <span class="chip">MITRE ATT&CK</span>
+          <span class="chip">Cyber Kill Chain</span>
+          <span class="chip">OSINT</span>
+          <span class="chip">AbuseIPDB</span>
+          <span class="chip">VirusTotal</span>
+          <span class="chip">Shodan</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>IR &amp; Communication</h4>
+        <div class="chip-cloud">
+          <span class="chip">Alert Triage</span>
+          <span class="chip">Ticketing</span>
+          <span class="chip">Incident Reports</span>
+          <span class="chip">Escalation Procedures</span>
+          <span class="chip">IOC Documentation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none;">
+  <div class="wrap">
+    <span class="eyebrow">Status: Open</span>
+    <h2>Open a Line</h2>
+    <div class="contact-ticket">
+      <span class="contact-stamp">New Ticket</span>
+      <div class="field-row"><span class="field-key">Reporter</span><span class="field-val">Roejen B. Cardente</span></div>
+      <div class="field-row"><span class="field-key">Priority</span><span class="field-val">Entry-Level SOC Analyst / Security Operations roles</span></div>
+      <div class="field-row"><span class="field-key">Facebook</span><span class="field-val"><a href="https://www.facebook.com/cardente.roejen" target="_blank" rel="noopener">facebook.com/cardente.roejen</a></span></div>
+      <div class="field-row"><span class="field-key">GitHub</span><span class="field-val"><a href="https://github.com/roejencardente022-glitch" target="_blank" rel="noopener">github.com/roejencardente022-glitch</a></span></div>
+      <div class="field-row"><span class="field-key">Status</span><span class="field-val"><span class="pill pill-pink">Open</span></span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built as part of a structured SOC analyst training program. &copy; 2026 Roejen B. Cardente.
+</footer>
+
+<script>
+(function(){
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var targets = document.querySelectorAll('.case-card, .timeline-item');
+  if(reduceMotion || !('IntersectionObserver' in window)){
+    targets.forEach(function(el){el.classList.add('is-visible');});
+    return;
+  }
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.12});
+  targets.forEach(function(el){observer.observe(el);});
+})();
+</script>
+</body>
+</html>
